@@ -1,28 +1,32 @@
 {
   "name": "kounter",
   "version": "1.0.0",
+  "description": "Kounter is a simple counter service for profile views, repo visits, and anything else you want to count.",
   "main": "src/index.ts",
   "scripts": {
     "start": "bun .",
     "dev": "bun --watch .",
-    "lint": "biome ci ."
+    "lint": "biome ci .",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
   },
   "keywords": [],
   "author": "Kerollos Magdy <contact@kerolloz.dev>",
   "license": "ISC",
   "dependencies": {
-    "@fastify/swagger": "^9.7.0",
-    "@fastify/swagger-ui": "^5.2.5",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
     "badge-maker": "^5.0.2",
-    "fastify": "^5.8.2",
-    "fastify-type-provider-zod": "^6.1.0",
-    "papr": "^17.0.0",
-    "zod": "^4.3.6"
+    "fastify": "^5.12.9",
+    "fastify-type-provider-zod": "^7.0.0",
+    "mongodb": "^7",
+    "papr": "^17.1.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.7",
-    "typescript": "^5.9.3",
-    "@types/bun": "latest"
+    "@biomejs/biome": "^2.6.10",
+    "@types/bun": "^1.4.5",
+    "typescript": "^5.9.3"
   },
   "trustedDependencies": [
     "@biomejs/biome"
