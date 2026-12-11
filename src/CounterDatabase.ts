@@ -28,6 +28,19 @@ export class CounterDatabase {
     this.papr.initialize(this.client.db());
   }
 
+  /**
+   * Every lookup and upsert is by key: index it so they don't scan the collection, and make it
+   * unique so two simultaneous first hits on a key can't create two counters.
+   * Fails if the collection already has duplicate keys.
+   */
+  async ensureIndexes(): Promise<void> {
+    if (!this.client) throw new Error('Not connected');
+    await this.client
+      .db()
+      .collection('counters')
+      .createIndex({ key: 1 }, { unique: true });
+  }
+
   async incrementCount(key: string): Promise<KeyCountPair> {
     const doc = await this.countModel.upsert(
       { key },

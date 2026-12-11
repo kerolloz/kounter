@@ -12,11 +12,19 @@ Use cases include a profile views counter, repository visits counter, or anythin
 
 ## Development
 
-For development, you must set the `DATABASE_URL` environment variable to your MongoDB connection string (see `.env.example`).  
-This project uses [Bun](https://bun.sh) for development.
+This project uses [Bun](https://bun.sh). Copy `.env.example` to `.env` and set `DATABASE_URL` to your MongoDB connection string.
 
 ```bash
+bun install
 bun dev
+```
+
+Tests need a MongoDB server. They use `TEST_DATABASE_URL` (default `mongodb://localhost:27017/kounter-test`) and drop that database when they finish, so never point it at real data. Without a server, the tests are skipped.
+
+```bash
+bun test
+bun run lint
+bun run typecheck
 ```
 
 ## Docs
@@ -39,7 +47,8 @@ Redirects to this repository.
 
 #### GET `/badge/:key`
 
-- Increments the counter by 1 if `:key` exits; creates a new counter with count initialized to 1 otherwise.
+- Increments the counter by 1 if `:key` exists; creates a new counter with count initialized to 1 otherwise.
+- `HEAD` requests (link checkers, crawlers) return the badge without incrementing.
 - Returns a [shields.io](https://shields.io) badge (SVG image) for your counter.
 
 ##### Parameters
@@ -49,7 +58,7 @@ Redirects to this repository.
 ##### Query Parameters
 
 - `silent` - Set to `true` to **disable incrementing** the counter. Defaults to `false`.
-- `style` - Set the style of the badge. Can be one of `flat`, `flat-square`, `for-the-badge`, or `plastic`. Defaults to `flat`.
+- `style` - Set the style of the badge. Can be one of `flat`, `flat-square`, `for-the-badge`, `plastic`, or `social`. Defaults to `flat`.
 - `label` - Set the left-hand-side text. Defaults to `:key`.
 - `color` - Set the background of the right part (hex, rgb, rgba, hsl, hsla and css named colors supported). Defaults to `brightgreen`.
 - `labelColor` - Set the background of the left part (hex, rgb, rgba, hsl, hsla and css named colors supported). Defaults to `grey`.
